@@ -1,0 +1,18 @@
+{
+  "name": "elite-estates",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Demonstration website for Elite Estates, a fictional San Diego real estate agency",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/server.test.js",
+    "copy-three": "node scripts/copy-three.js",
+    "prepare-deploy": "node scripts/prepare-deploy.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "three": "0.188.0"
+  }
+}

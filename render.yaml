@@ -1,0 +1,24 @@
+# Settings for the web host Render (render.com). Render reads this file by itself.
+services:
+  - type: web
+    name: elite-estates
+    runtime: node
+    plan: free # sleeps after 15 quiet minutes, and forgets saved form messages. See DEPLOY.md
+    buildCommand: npm test # stops the update if a check fails
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: 24.16.0
+      - key: HOST
+        value: 0.0.0.0
+      - key: TRUST_PROXY
+        value: "1"
+# To keep messages, choose a paid plan above, then remove the # from the lines below.
+# (Move the DATA_DIR lines up under envVars.)
+#      - key: DATA_DIR
+#        value: /var/data
+#    disk:
+#      name: messages
+#      mountPath: /var/data
+#      sizeGB: 1

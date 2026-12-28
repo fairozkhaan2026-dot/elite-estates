@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elite Estates | Homes for sale in San Diego</title>
+  <meta name="description" content="Elite Estates helps people buy, sell and look after homes across San Diego, from Little Italy condos to coastal houses in La Jolla and Del Mar.">
+  <meta name="theme-color" content="#1d2521">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Marcellus&display=swap">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="/js/config.js" defer></script>
+  <script src="/js/properties.js" defer></script>
+  <script src="/js/shared.js" defer></script>
+  <script src="/js/contact-form.js" defer></script>
+  <script src="/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ===== Header and menu ===== -->
+  <header class="site-header" id="site-header">
+    <div class="wrap header-row">
+      <a class="logo" href="#home">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V10a8 8 0 0 1 16 0v11M9 21v-9a3 3 0 0 1 6 0v9M1 21h22"/></svg>
+        Elite Estates
+      </a>
+      <button class="menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <a href="#properties">Properties</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a class="nav-contact" href="#contact">Contact us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===== Hero ===== -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <img class="hero-image" alt="A modern timber house glowing at dusk beside a large old tree" fetchpriority="high"
+        src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=75"
+        srcset="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=70 900w, https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=75 1600w, https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2400&q=75 2400w"
+        sizes="100vw">
+      <div class="wrap hero-content">
+        <h1 id="hero-title">Find the San Diego home you’ll want to keep</h1>
+        <p>Carefully chosen houses and condos, shown by agents who live in the neighborhoods they sell.</p>
+        <form class="hero-search" id="hero-search" aria-label="Search homes">
+          <div class="field">
+            <label for="hero-area">Neighborhood</label>
+            <select id="hero-area" data-area-options><option value="">All neighborhoods</option></select>
+          </div>
+          <div class="field">
+            <label for="hero-price">Price</label>
+            <select id="hero-price" data-price-options><option value="">Any price</option></select>
+          </div>
+          <button class="button button-dark" type="submit">Search homes</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===== Properties (cards are created from js/properties.js) ===== -->
+    <section class="section" id="properties" aria-labelledby="properties-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="properties-title" tabindex="-1">Homes for sale</h2>
+          <p>Every home here has been walked through by one of our agents, so you can ask us what the photos don’t show.</p>
+        </div>
+        <form class="filters" id="filters" aria-label="Filter homes">
+          <div class="field">
+            <label for="filter-area">Neighborhood</label>
+            <select id="filter-area" data-area-options><option value="">All neighborhoods</option></select>
+          </div>
+          <div class="field">
+            <label for="filter-type">Home type</label>
+            <select id="filter-type"><option value="">Houses and condos</option><option value="House">Houses</option><option value="Condo">Condos</option></select>
+          </div>
+          <div class="field">
+            <label for="filter-price">Price</label>
+            <select id="filter-price" data-price-options><option value="">Any price</option></select>
+          </div>
+          <div class="field">
+            <label for="filter-sort">Sort by</label>
+            <select id="filter-sort"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select>
+          </div>
+        </form>
+        <div class="results-row">
+          <p id="results-count" role="status"></p>
+          <button class="text-button" id="clear-filters" type="button" hidden>Clear filters</button>
+        </div>
+        <ul class="property-grid" id="property-grid"></ul>
+        <p class="empty" id="no-results" hidden>No homes match those choices. Try a higher price or another neighborhood.</p>
+        <noscript><p class="empty">Please turn on JavaScript in your browser to see the homes.</p></noscript>
+      </div>
+    </section>
+
+    <!-- ===== About ===== -->
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="wrap about-grid">
+        <img class="reveal" loading="lazy" alt="Sunlit living room with leather sofas, plants and a wall of framed photographs" width="1000" height="1200"
+          src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&h=1200&q=75">
+        <div class="about-text reveal">
+          <h2 id="about-title">A small agency, on purpose</h2>
+          <p class="lead">Elite Estates opened in Mission Hills in 2011 with two agents and one rule: tell people what we would tell a friend.</p>
+          <p>There are nine of us now. Each agent takes on a handful of clients at a time, so the person who shows you a home is the same person who reads the inspection report, negotiates the price and meets you with the keys.</p>
+          <p>If a house has a noisy street, an aging roof or a hopeful price, you will hear it from us first.</p>
+          <dl class="facts">
+            <div><dt>Opened</dt><dd>2011</dd></div>
+            <div><dt>Agents</dt><dd>9</dd></div>
+            <div><dt>Neighborhoods</dt><dd id="area-count">8</dd></div>
+          </dl>
+          <a class="button button-dark" href="#contact">Talk to an agent</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Services ===== -->
+    <section class="section services" id="services" aria-labelledby="services-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="services-title">How we can help</h2>
+          <p>Come to us for one step or the whole move. The first conversation is free.</p>
+        </div>
+        <ul class="service-list">
+          <li class="reveal"><h3>Buying a home</h3><p>We build a shortlist, arrange viewings, compare recent sales and guide your offer through to closing.</p><button class="button button-light" type="button" data-topic="buying">Ask about buying</button></li>
+          <li class="reveal"><h3>Selling a home</h3><p>Pricing advice, preparation, photography and viewings, with a written update from your agent every week.</p><button class="button button-light" type="button" data-topic="selling">Ask about selling</button></li>
+          <li class="reveal"><h3>Property management</h3><p>For owners who rent their home out: finding tenants, collecting rent, inspections and repairs.</p><button class="button button-light" type="button" data-topic="management">Ask about management</button></li>
+          <li class="reveal"><h3>Home valuation</h3><p>An agent visits, looks at the condition and nearby sales, and explains a realistic price range.</p><button class="button button-light" type="button" data-topic="valuation">Ask for a valuation</button></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-grid">
+        <div class="contact-info">
+          <h2 id="contact-title">Tell us what you’re looking for</h2>
+          <p>Share a few details, or message us on WhatsApp if you’d rather chat.</p>
+          <a class="button button-outline" data-whatsapp target="_blank" rel="noopener" href="https://wa.me/">Chat on WhatsApp</a>
+          <dl class="contact-details">
+            <div><dt>Phone</dt><dd><a href="tel:+16195550142">(619) 555-0142</a></dd></div>
+            <div><dt>Email</dt><dd><a href="mailto:hello@eliteestates.example">hello@eliteestates.example</a></dd></div>
+            <div><dt>Office</dt><dd>Mission Hills, San Diego, California</dd></div>
+            <div><dt>Hours</dt><dd>Monday to Saturday, 9 am to 6 pm</dd></div>
+          </dl>
+        </div>
+        <form class="contact-form" id="contact-form" action="/api/enquiries" method="post" novalidate>
+          <p class="demo-note">This is a demonstration website. Messages are kept only for testing and no agent will reply. Please don’t send private details.</p>
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" autocomplete="name" maxlength="100" required aria-describedby="name-error">
+            <p class="field-error" id="name-error"></p>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" maxlength="200" required aria-describedby="email-error">
+            <p class="field-error" id="email-error"></p>
+          </div>
+          <div class="field">
+            <label for="phone">Phone <span class="optional">(optional)</span></label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="30" aria-describedby="phone-error">
+            <p class="field-error" id="phone-error"></p>
+          </div>
+          <div class="field">
+            <label for="topic">I need help with</label>
+            <select id="topic" name="topic" required aria-describedby="topic-error">
+              <option value="">Choose one</option>
+              <option value="buying">Buying a home</option>
+              <option value="selling">Selling a home</option>
+              <option value="management">Property management</option>
+              <option value="valuation">Home valuation</option>
+              <option value="other">Something else</option>
+            </select>
+            <p class="field-error" id="topic-error"></p>
+          </div>
+          <div class="field field-wide">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" maxlength="3000" required aria-describedby="message-error"></textarea>
+            <p class="field-error" id="message-error"></p>
+          </div>
+          <div class="field-wide form-end">
+            <button class="button button-dark" id="send-button" type="submit">Send message</button>
+            <p class="form-status" id="form-status" role="status"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <a class="logo" href="#home">Elite Estates</a>
+      <nav aria-label="Footer"><a href="#properties">Properties</a><a href="#about">About</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
+      <p>Elite Estates is a fictional company. The homes, prices and contact details are examples. Photos from Unsplash.</p>
+    </div>
+  </footer>
+
+  <a class="whatsapp-float" data-whatsapp target="_blank" rel="noopener" href="https://wa.me/" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.4 9.4 0 0 0-8.1 14.2L2.5 21.5l4.9-1.3A9.4 9.4 0 1 0 12 2.500Zm0 17.100a7.700 7.700 0 0 1-3.900-1.100l-.300-.200-2.900.800.800-2.800-.200-.300A7.700 7.700 0 1 1 12 19.600Zm4.300-5.700c-.200-.100-1.400-.700-1.600-.800-.200-.100-.400-.100-.500.100l-.700.900c-.100.200-.300.200-.500.100a6.300 6.300 0 0 1-3.100-2.700c-.200-.400.200-.400.600-1.200.100-.100 0-.300 0-.400l-.700-1.700c-.200-.500-.400-.400-.500-.400h-.500a.9.900 0 0 0-.600.300c-.200.200-.800.800-.800 2s.800 2.300.900 2.400c.100.200 1.700 2.600 4.100 3.600 1.500.6 2.100.7 2.800.6.500-.1 1.400-.6 1.600-1.100.200-.600.200-1 .1-1.100 0-.200-.200-.200-.600-.4Z"/></svg>
+    <span>WhatsApp</span>
+  </a>
+</body>
+</html>

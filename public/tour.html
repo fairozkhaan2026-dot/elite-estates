@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>3D tour | Elite Estates</title>
+  <meta name="description" content="Walk through a demonstration home in 3D with Elite Estates.">
+  <meta name="theme-color" content="#1d2521">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Marcellus&display=swap">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/tour.css">
+  <script src="/js/config.js" defer></script>
+  <script src="/js/properties.js" defer></script>
+  <script src="/js/shared.js" defer></script>
+  <script src="/js/contact-form.js" defer></script>
+  <script src="/js/tour.js" type="module"></script>
+</head>
+<body class="tour-page">
+  <main id="tour" aria-label="3D tour">
+    <canvas id="view" tabindex="0" aria-label="3D view of the home. Scroll to walk, drag or use the left and right arrow keys to look around."></canvas>
+    <div class="fade" id="fade"></div>
+    <div class="hotspots" id="hotspots"></div>
+
+    <header class="tour-top">
+      <div>
+        <p class="tour-title" id="tour-title"></p>
+        <p class="tour-demo">Demonstration: a fictional home</p>
+      </div>
+      <div class="tour-actions">
+        <button class="button tour-enquire" id="enquire" type="button">Enquire</button>
+        <a class="button tour-exit" id="exit" href="/#properties">Exit tour</a>
+      </div>
+    </header>
+
+    <p class="tour-hint" id="hint" hidden></p>
+
+    <div class="tour-bottom" id="tour-bottom" hidden>
+      <div class="room-picker">
+        <ul class="room-list" id="room-list" hidden></ul>
+        <button class="room-button" id="room-button" type="button" aria-expanded="false" aria-controls="room-list">
+          <span class="visually-hidden">Current room: </span><span id="room-name"></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
+        </button>
+      </div>
+      <div class="tour-progress">
+        <p id="progress-text"></p>
+        <div class="progress-track" id="progress-track" role="progressbar" aria-label="Rooms explored" aria-valuemin="0"><span id="progress-fill"></span></div>
+      </div>
+    </div>
+
+    <section class="tour-cover" id="loading" aria-labelledby="loading-title">
+      <div>
+        <h1 id="loading-title">Opening the front door</h1>
+        <p id="loading-text" role="status">Loading the 3D home…</p>
+        <div class="progress-track"><span id="loading-fill"></span></div>
+      </div>
+    </section>
+
+    <section class="tour-cover" id="problem" aria-labelledby="problem-title" hidden>
+      <div>
+        <h1 id="problem-title">The 3D tour can’t open here</h1>
+        <p id="problem-text"></p>
+        <div class="cover-actions">
+          <button class="button button-light" id="show-pictures" type="button">See pictures instead</button>
+          <button class="button button-light" id="retry" type="button">Try again</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="tour-pictures" id="pictures" aria-labelledby="pictures-title" hidden>
+    <div class="wrap">
+      <h1 id="pictures-title" tabindex="-1">Pictures of the 3D model</h1>
+      <p>These are still pictures, not the walkthrough. They show the same fictional home, room by room.</p>
+      <ul id="picture-list"></ul>
+    </div>
+  </section>
+
+  <dialog class="enquiry-dialog" id="enquiry" aria-labelledby="enquiry-title">
+    <div class="enquiry-head">
+      <h2 id="enquiry-title">Ask about this home</h2>
+      <button class="button button-outline" id="enquiry-close" type="button">Back to the tour</button>
+    </div>
+    <form class="contact-form" id="contact-form" action="/api/enquiries" method="post" novalidate>
+        <p class="demo-note">This is a demonstration website. Messages are kept only for testing and no agent will reply. Please don’t send private details.</p>
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" autocomplete="name" maxlength="100" required aria-describedby="name-error">
+          <p class="field-error" id="name-error"></p>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" maxlength="200" required aria-describedby="email-error">
+          <p class="field-error" id="email-error"></p>
+        </div>
+        <div class="field">
+          <label for="phone">Phone <span class="optional">(optional)</span></label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="30" aria-describedby="phone-error">
+          <p class="field-error" id="phone-error"></p>
+        </div>
+        <div class="field">
+          <label for="topic">I need help with</label>
+          <select id="topic" name="topic" required aria-describedby="topic-error">
+            <option value="">Choose one</option>
+            <option value="buying">Buying a home</option>
+            <option value="selling">Selling a home</option>
+            <option value="management">Property management</option>
+            <option value="valuation">Home valuation</option>
+            <option value="other">Something else</option>
+          </select>
+          <p class="field-error" id="topic-error"></p>
+        </div>
+        <div class="field field-wide">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="4" maxlength="3000" required aria-describedby="message-error"></textarea>
+          <p class="field-error" id="message-error"></p>
+        </div>
+        <div class="field-wide form-end">
+          <button class="button button-dark" id="send-button" type="submit">Send message</button>
+          <p class="form-status" id="form-status" role="status"></p>
+        </div>
+      </form>
+  </dialog>
+
+  <noscript><p class="wrap property">Please turn on JavaScript in your browser to open the 3D tour.</p></noscript>
+</body>
+</html>

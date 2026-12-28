@@ -1,0 +1,77 @@
+/* The full-screen 3D tour. Colours and fonts come from styles.css. */
+html { scroll-behavior: auto; scrollbar-gutter: auto; scrollbar-width: none; }
+html::-webkit-scrollbar { display: none; }
+.tour-page { background: var(--ink); color: var(--paper); overscroll-behavior: none; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y; outline: none; user-select: none; -webkit-user-select: none; }
+#view.dragging { cursor: grabbing; }
+.tour-page :focus-visible { outline-color: var(--paper); }
+#view:focus-visible { outline: 3px solid var(--paper); outline-offset: -3px; }
+.fade { position: fixed; inset: 0; background: var(--ink); opacity: 0; pointer-events: none; transition: opacity .28s; }
+.fade.on { opacity: 1; }
+
+.tour-top, .tour-bottom { position: fixed; left: 0; right: 0; z-index: 5; display: flex; justify-content: space-between; gap: 20px; pointer-events: none; }
+.tour-top > *, .tour-bottom > * { pointer-events: auto; }
+.tour-top { top: 0; align-items: flex-start; padding: 18px max(20px, env(safe-area-inset-right)) 60px max(20px, env(safe-area-inset-left)); background: linear-gradient(rgb(16 22 18 / .68), transparent); }
+.tour-title { font: 400 1.5rem/1.2 var(--display); }
+.tour-demo { margin-top: 4px; font-size: .95rem; }
+.tour-actions { display: flex; gap: 10px; }
+.tour-enquire { background: var(--paper); color: var(--ink); }
+.tour-enquire:hover { background: var(--plaster); }
+.tour-exit { border-color: rgb(255 255 255 / .75); background: rgb(16 22 18 / .55); color: var(--paper); }
+.tour-exit:hover { background: var(--ink); }
+
+.tour-bottom { bottom: 0; align-items: flex-end; padding: 60px max(20px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); background: linear-gradient(transparent, rgb(16 22 18 / .68)); }
+.room-picker { position: relative; }
+.room-button { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-width: 210px; min-height: 48px; padding: 8px 16px; border: 0; border-radius: 2px; background: var(--paper); color: var(--ink); font-weight: 500; cursor: pointer; }
+.room-button svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; transition: transform .2s; }
+.room-button[aria-expanded="true"] svg { transform: rotate(180deg); }
+.room-list { position: absolute; bottom: calc(100% + 8px); left: 0; width: 100%; min-width: 240px; max-height: min(60vh, 520px); overflow: auto; border-radius: 2px; background: var(--paper); color: var(--ink); }
+.room-list button { display: flex; justify-content: space-between; gap: 12px; width: 100%; min-height: 44px; padding: 8px 16px; border: 0; background: none; text-align: left; cursor: pointer; }
+.room-list button:hover { background: var(--plaster); }
+.room-list button:focus-visible { outline-color: var(--bronze); outline-offset: -3px; }
+.room-list [aria-current] { background: var(--ink); color: var(--paper); }
+.room-list [aria-current]:hover { background: var(--ink); }
+.room-list small { font-size: .9rem; opacity: .75; }
+.tour-progress { width: min(260px, 40vw); padding-bottom: 6px; text-align: right; }
+.progress-track { height: 4px; margin-top: 8px; border-radius: 2px; background: rgb(255 255 255 / .32); overflow: hidden; }
+.progress-track span { display: block; width: 100%; height: 100%; background: var(--paper); transform: scaleX(0); transform-origin: left; transition: transform .4s; }
+.tour-hint { position: fixed; left: 50%; bottom: 112px; z-index: 5; width: max-content; max-width: calc(100% - 40px); padding: 11px 18px; border-radius: 2px; background: rgb(16 22 18 / .82); text-align: center; transform: translateX(-50%); pointer-events: none; }
+
+.hotspots { position: fixed; inset: 0; z-index: 4; overflow: hidden; pointer-events: none; }
+.hotspot { position: absolute; top: 0; left: 0; display: flex; align-items: center; gap: 9px; min-height: 44px; padding: 6px 15px 6px 11px; border: 1px solid rgb(255 255 255 / .55); border-radius: 22px; background: rgb(16 22 18 / .74); color: var(--paper); font-weight: 500; white-space: nowrap; cursor: pointer; pointer-events: auto; }
+.hotspot::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--paper); }
+.hotspot:hover { background: var(--paper); color: var(--ink); }
+.hotspot:hover::before { background: var(--bronze); }
+
+.tour-cover { position: fixed; inset: 0; z-index: 4; display: grid; place-items: center; padding: 110px 24px 40px; background: var(--ink); transition: opacity .7s, visibility .7s; }
+.tour-cover.done { opacity: 0; visibility: hidden; }
+.tour-cover > div { width: min(430px, 100%); }
+.tour-cover h1 { font-size: clamp(2rem, 5vw, 2.75rem); }
+.tour-cover p { margin-top: 14px; color: var(--on-dark-soft); }
+.tour-cover .progress-track { margin-top: 24px; }
+.cover-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.tour-pictures { padding-block: 150px 72px; }
+.tour-pictures h1 { font-size: clamp(2rem, 5vw, 3rem); }
+.tour-pictures h1:focus { outline: none; }
+.tour-pictures p { margin-top: 12px; color: var(--on-dark-soft); }
+.tour-pictures ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 32px 24px; margin-top: 40px; }
+.tour-pictures img { width: 100%; height: auto; margin-bottom: 12px; }
+.showing-pictures .tour-top { background: var(--ink); padding-bottom: 18px; }
+
+.enquiry-dialog { width: min(680px, calc(100% - 24px)); max-height: calc(100dvh - 24px); padding: 0; border: 0; border-radius: 2px; background: var(--plaster); color: var(--ink); overflow: auto; overscroll-behavior: contain; }
+.enquiry-dialog::backdrop { background: rgb(16 22 18 / .72); }
+.enquiry-dialog :focus-visible { outline-color: var(--bronze); }
+.enquiry-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: clamp(20px, 4vw, 34px) clamp(20px, 4vw, 34px) 0; }
+.enquiry-head h2 { font-size: 1.9rem; }
+.enquiry-dialog .contact-form { padding: clamp(20px, 4vw, 34px); }
+
+@media (max-width: 620px) {
+  .tour-top { flex-wrap: wrap; gap: 10px; padding-block: 12px 50px; }
+  .tour-title { font-size: 1.25rem; }
+  .tour-demo { margin-top: 0; font-size: .9rem; }
+  .tour-actions .button { min-height: 44px; padding-inline: 16px; }
+  .room-button { min-width: 176px; }
+  .tour-progress { font-size: .95rem; }
+}
+@media (max-height: 460px) { .tour-demo { display: none; } .tour-hint { bottom: 80px; } }
