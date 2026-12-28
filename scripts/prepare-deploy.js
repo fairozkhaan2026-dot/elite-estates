@@ -5,10 +5,11 @@ const fs = require("node:fs");
 const path = require("node:path");
 const root = path.join(__dirname, "..");
 const target = path.join(root, "deploy", "elite-estates");
-const parts = ["public", "scripts", "test", "server.js", "package.json", "package-lock.json", "render.yaml", ".gitignore", "README.md", "DEPLOY.md"];
+const parts = ["public", "api", "lib", "scripts", "test", "server.js", "package.json", "package-lock.json", "vercel.json", "render.yaml", ".gitignore", "README.md", "DEPLOY.md"];
 
-fs.rmSync(target, { recursive: true, force: true });
+// Empty the folder instead of deleting it, so this also works while it is open in File Explorer.
 fs.mkdirSync(target, { recursive: true });
+for (const name of fs.readdirSync(target)) fs.rmSync(path.join(target, name), { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
 for (const part of parts) fs.cpSync(path.join(root, part), path.join(target, part), { recursive: true });
 
 const files = fs.readdirSync(target, { recursive: true, withFileTypes: true }).filter((item) => item.isFile());

@@ -33,7 +33,7 @@ function setupContactForm(form) {
     const first = fields.find((name) => errors[name]);
     if (first) form.elements[first].focus();
   }
-  // Same rules as validateEnquiry in server.js. The server always has the final say.
+  // Same rules as validateEnquiry in lib/enquiry-rules.js. The server always has the final say.
   function checkForm(values) {
     const errors = {};
     const digits = values.phone.replace(/\D/g, "").length;
@@ -75,7 +75,7 @@ function setupContactForm(form) {
         setStatus(reply.error || "Your message was not saved. Please try again.", true);
       }
     } catch {
-      setStatus("We couldn’t confirm that your message was saved. Check that the website’s server is running, then try again.", true);
+      setStatus("We couldn’t confirm that your message was saved. Check your internet connection, then try again.", true);
     } finally {
       sendButton.disabled = false;
       sendButton.textContent = "Send message";

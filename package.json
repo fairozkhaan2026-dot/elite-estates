@@ -5,7 +5,7 @@
   "description": "Demonstration website for Elite Estates, a fictional San Diego real estate agency",
   "scripts": {
     "start": "node server.js",
-    "test": "node --test test/server.test.js",
+    "test": "node --test test/server.test.js test/vercel.test.js",
     "copy-three": "node scripts/copy-three.js",
     "prepare-deploy": "node scripts/prepare-deploy.js"
   },

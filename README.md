@@ -32,7 +32,10 @@ Do not open `index.html` by double-clicking it. The design and the form need the
 | `public/vendor/three/` | Three.js, the free tool that draws 3D in the browser. Do not edit it |
 | `server.js` | Sends the page to the browser and saves form messages |
 | `DEPLOY.md` | How to put the website online |
-| `render.yaml` | Settings for the web host |
+| `vercel.json` | Settings for Vercel, the web host |
+| `api/enquiries.js` | Receives form messages on Vercel |
+| `lib/enquiry-rules.js` | The rules for form messages |
+| `render.yaml` | Settings for Render, another host |
 | `test/server.test.js` | Automatic checks. Run them with `npm test` |
 
 ## Common changes
@@ -60,8 +63,9 @@ under the CC0 licence, also for business use. Three.js is free under the MIT lic
 
 ## Where form messages go
 
-Each message is added as one line in `data/enquiries.jsonl`. Visitors cannot open that file.
+On your computer, each message is added as one line in `data/enquiries.jsonl`. Visitors cannot open that file.
 No email is sent. Keep the file private, because it holds people's contact details.
+On Vercel, messages need a database. See `DEPLOY.md`.
 
 ## Before using it for a real business
 
